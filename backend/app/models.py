@@ -22,6 +22,12 @@ class ImportJob(Base):
     error: Mapped[str | None] = mapped_column(Text)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
 
+class ImportReceipt(Base):
+    __tablename__ = 'import_receipts'
+    request_id: Mapped[str] = mapped_column(String(80), primary_key=True)
+    job_id: Mapped[str] = mapped_column(ForeignKey('import_jobs.id', ondelete='CASCADE'), index=True)
+
+
 class Video(Base):
     __tablename__ = 'videos'
     __table_args__ = (UniqueConstraint('platform', 'external_id', 'is_demo'),)
